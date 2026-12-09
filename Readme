@@ -1,0 +1,50 @@
+# Sneaker App Threat Model (PASTA)
+
+A course exercise: checking whether a fictional sneaker buying and selling app is safe to launch.
+
+## 1. Business goals
+- Let users easily buy, sell, message and rate sellers
+- Offer quick and secure payments
+- Protect user data and follow privacy and payment laws
+
+## 2. Technology
+The app uses APIs, PKI (AES and RSA), SHA-256 and SQL.
+
+**I would check APIs first.** They connect the app to outside services, so one weak connection could expose user data.
+
+**Note:** SHA-256 alone is not enough for passwords. Use Argon2id or bcrypt with a salt.
+
+## 3. Data flow
+
+```mermaid
+flowchart LR
+    U[User] <--> S[Product search] <--> D[(Database)]
+```
+
+## 4. Threats
+- **External:** hackers using SQL injection
+- **Internal:** employees misusing access or being tricked
+
+## 5. Vulnerabilities
+- Unchecked input in database queries
+- Weak login and session security
+
+## 6. Attack tree
+
+```mermaid
+flowchart TD
+    G[Steal user data] --> A[SQL injection]
+    G --> B[Account takeover]
+    A --> A1[Unchecked input]
+    B --> B1[Weak passwords]
+    B --> B2[Stolen session]
+```
+
+## 7. Security controls
+1. Prepared statements and input validation
+2. Multi-factor authentication
+3. Least privilege access and monitoring
+4. Encryption of stored and transferred data
+
+## Verdict
+**Not ready to launch** until these controls are added and tested.
